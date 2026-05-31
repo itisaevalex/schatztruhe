@@ -1,0 +1,9 @@
+provider: openai
+env_vars: [OPENAI_API_KEY]
+key_format: '^sk-[A-Za-z0-9_-]{20,}$'
+signup_url: https://platform.openai.com/api-keys
+test:
+  url: https://api.openai.com/v1/models
+  method: GET
+  expect_status: 200
+  auth_header: "Authorization: Bearer {key}"

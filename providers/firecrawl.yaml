@@ -1,0 +1,9 @@
+provider: firecrawl
+env_vars: [FIRECRAWL_API_KEY]
+key_format: '^fc-[A-Za-z0-9_]{20,}$'
+signup_url: https://www.firecrawl.dev/app/api-keys
+test:
+  url: https://api.firecrawl.dev/v1/team/credit-usage
+  method: GET
+  expect_status: 200
+  auth_header: "Authorization: Bearer {key}"

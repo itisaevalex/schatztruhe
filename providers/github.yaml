@@ -1,0 +1,9 @@
+provider: github
+env_vars: [GITHUB_TOKEN, GH_TOKEN]
+key_format: '^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)[A-Za-z0-9_]{20,}$'
+signup_url: https://github.com/settings/tokens
+test:
+  url: https://api.github.com/user
+  method: GET
+  expect_status: 200
+  auth_header: "Authorization: Bearer {key}"

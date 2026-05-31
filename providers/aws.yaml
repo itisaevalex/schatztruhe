@@ -1,0 +1,8 @@
+provider: aws
+env_vars: [AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN]
+key_format: '^[A-Z0-9/+=]{16,}$'
+signup_url: https://console.aws.amazon.com/iam/home#/users
+# No automatic test for AWS — sts:GetCallerIdentity requires both key id
+# and secret simultaneously plus a region-aware SigV4 signature, which we
+# can't construct with a stateless GET. `aws sts get-caller-identity` from
+# the CLI is the right verification path.

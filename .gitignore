@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Local override of repo-level providers (user-specific tweaks)
+providers/*.local.yaml
+
+# Anything that looks like a stray test artifact
+/tmp/
+*.tmp

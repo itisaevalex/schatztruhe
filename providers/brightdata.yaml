@@ -1,0 +1,5 @@
+provider: brightdata
+env_vars: [BRIGHTDATA_API_KEY, BRD_API_KEY]
+signup_url: https://brightdata.com/cp/setting/users
+# No public probe endpoint that accepts a bare bearer token without a
+# zone-specific context. Validation deferred to first real proxy request.

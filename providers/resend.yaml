@@ -1,0 +1,9 @@
+provider: resend
+env_vars: [RESEND_API_KEY]
+key_format: '^re_[A-Za-z0-9_]{20,}$'
+signup_url: https://resend.com/api-keys
+test:
+  url: https://api.resend.com/api-keys
+  method: GET
+  expect_status: 200
+  auth_header: "Authorization: Bearer {key}"

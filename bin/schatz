@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# schatz CLI wrapper. Installed at ~/.local/bin/schatz by install.sh.
+# Locates the repo via SCHATZTRUHE_REPO or derives it from the script's
+# own location.
+set -e
+
+if [ -n "${SCHATZTRUHE_REPO:-}" ]; then
+    REPO="$SCHATZTRUHE_REPO"
+else
+    SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+    # Walk up from bin/ → repo root. If installed via symlink, follow it.
+    SCRIPT_REAL="$(readlink -f "${BASH_SOURCE[0]}")"
+    REPO="$(cd -- "$(dirname "$SCRIPT_REAL")/.." >/dev/null 2>&1 && pwd)"
+fi
+
+if [ ! -d "$REPO/lib" ]; then
+    echo "schatz: could not locate the schatztruhe repo (looked at $REPO)" >&2
+    echo "  set SCHATZTRUHE_REPO=/path/to/schatztruhe to override" >&2
+    exit 1
+fi
+
+cd "$REPO"
+exec python3 -m lib.cli "$@"
